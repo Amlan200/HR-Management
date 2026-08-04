@@ -1,0 +1,235 @@
+/* ── IBM Plex Sans — Carbon's signature typeface ─────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   BASE — Carbon flat, high-contrast light system
+   ═══════════════════════════════════════════════════════════════════════════ */
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'IBM Plex Sans', 'Inter', system-ui, sans-serif;
+    background-color: #ffffff;    /* canvas — pure white */
+    color: #161616;               /* ink — deep charcoal */
+    letter-spacing: 0.16px;
+    line-height: 1.5;
+  }
+
+  /* Enforce charcoal for all text that's hard-coded white */
+  h1, h2, h3, h4, h5, h6 {
+    color: #161616;
+    font-weight: 600;
+    letter-spacing: 0px;
+  }
+
+  /* ── Flat scrollbars ─────────────────────────────────────────────────── */
+  ::-webkit-scrollbar          { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track    { background: #f4f4f4; }
+  ::-webkit-scrollbar-thumb    { background: #c6c6c6; border-radius: 0; }
+  ::-webkit-scrollbar-thumb:hover { background: #8c8c8c; }
+
+  /* ── Override legacy white text utilities so they render on light canvas  */
+  .text-white  { color: #161616 !important; }
+  /* Explicit exception: keep white text when inside a dark/blue container  */
+  .text-white-on-dark,
+  [data-dark-surface] .text-white,
+  .btn-primary .text-white,
+  .btn-secondary .text-white,
+  .btn-danger .text-white,
+  .btn-success .text-white,
+  .sidebar-nav .text-white,
+  .navbar-dark .text-white {
+    color: #ffffff !important;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   COMPONENTS — Carbon flat design tokens
+   ═══════════════════════════════════════════════════════════════════════════ */
+@layer components {
+
+  /* ── Card ──────────────────────────────────────────────────────────────── */
+  .card {
+    background-color: #ffffff;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+    padding: 1.5rem;
+  }
+  .card-surface {
+    background-color: #f4f4f4;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+    padding: 1.5rem;
+  }
+
+  /* ── Buttons ────────────────────────────────────────────────────────────── */
+  .btn-primary {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-medium cursor-pointer
+           transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+    background-color: #0f62fe;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 0;
+  }
+  .btn-primary:hover:not(:disabled)  { background-color: #0353e9; }
+  .btn-primary:active:not(:disabled) { background-color: #002d9c; }
+
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-medium cursor-pointer
+           transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+    background-color: #161616;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 0;
+  }
+  .btn-secondary:hover:not(:disabled)  { background-color: #262626; }
+  .btn-secondary:active:not(:disabled) { background-color: #000000; }
+
+  .btn-ghost {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-medium cursor-pointer
+           transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+    background-color: transparent;
+    color: #161616 !important;
+    border: 1px solid #e0e0e0;
+    border-radius: 0;
+  }
+  .btn-ghost:hover:not(:disabled)  { background-color: #f4f4f4; border-color: #8c8c8c; }
+  .btn-ghost:active:not(:disabled) { background-color: #e0e0e0; }
+
+  .btn-danger {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-medium cursor-pointer
+           transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+    background-color: #da1e28;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 0;
+  }
+  .btn-danger:hover:not(:disabled)  { background-color: #ba1b23; }
+  .btn-danger:active:not(:disabled) { background-color: #750e13; }
+
+  .btn-success {
+    @apply inline-flex items-center gap-2 px-4 py-2 text-sm font-medium cursor-pointer
+           transition-colors duration-150 disabled:opacity-40 disabled:cursor-not-allowed;
+    background-color: #24a148;
+    color: #ffffff !important;
+    border: none;
+    border-radius: 0;
+  }
+  .btn-success:hover:not(:disabled)  { background-color: #198038; }
+  .btn-success:active:not(:disabled) { background-color: #044317; }
+
+  /* ── Input / Textarea / Select ─────────────────────────────────────────── */
+  .input {
+    @apply w-full px-4 py-2.5 text-sm transition-all duration-150 outline-none;
+    background-color: #f4f4f4;
+    color: #161616;
+    border: none;
+    border-bottom: 2px solid #8c8c8c;
+    border-radius: 0;
+  }
+  .input::placeholder             { color: #8c8c8c; }
+  .input:hover                    { background-color: #e8e8e8; }
+  .input:focus                    { background-color: #e8e8e8; border-bottom-color: #0f62fe; }
+  .input:disabled                 { background-color: #f4f4f4; color: #c6c6c6; cursor: not-allowed; border-bottom-color: transparent; }
+
+  /* ── Label ─────────────────────────────────────────────────────────────── */
+  .label {
+    @apply block text-xs font-medium mb-1;
+    color: #525252;
+    letter-spacing: 0.32px;
+  }
+
+  /* ── Badges ─────────────────────────────────────────────────────────────── */
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 text-xs font-medium;
+    border-radius: 0;
+  }
+  .badge-active {
+    @apply badge;
+    background-color: #defbe6;
+    color: #044317 !important;
+    border: 1px solid #24a148;
+  }
+  .badge-inactive {
+    @apply badge;
+    background-color: #f4f4f4;
+    color: #525252 !important;
+    border: 1px solid #c6c6c6;
+  }
+  .badge-pending {
+    @apply badge;
+    background-color: #fdf6dd;
+    color: #3e2800 !important;
+    border: 1px solid #f1c21b;
+  }
+  .badge-danger {
+    @apply badge;
+    background-color: #fff1f1;
+    color: #750e13 !important;
+    border: 1px solid #da1e28;
+  }
+  .badge-info {
+    @apply badge;
+    background-color: #edf5ff;
+    color: #001d6c !important;
+    border: 1px solid #0f62fe;
+  }
+
+  /* ── Table ──────────────────────────────────────────────────────────────── */
+  .table-row-hover {
+    transition: background-color 0.1s;
+  }
+  .table-row-hover:hover { background-color: #f4f4f4; }
+
+  /* ── Skeleton loader ────────────────────────────────────────────────────── */
+  .skeleton {
+    background-color: #e0e0e0;
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    border-radius: 0;
+  }
+
+  /* ── Page transition ────────────────────────────────────────────────────── */
+  .page-enter { animation: fade-in 0.2s ease-out; }
+
+  /* ── Chart tooltip ──────────────────────────────────────────────────────── */
+  .chart-tooltip {
+    background-color: #161616;
+    color: #ffffff;
+    border: none;
+    border-radius: 0;
+    padding: 8px 12px;
+    font-size: 0.75rem;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   UTILITIES — Extra helpers
+   ═══════════════════════════════════════════════════════════════════════════ */
+@layer utilities {
+  /* Hairline divider */
+  .divider-x { border-top: 1px solid #e0e0e0; }
+  .divider-y { border-left: 1px solid #e0e0e0; }
+
+  /* Enforce dark text on cards / surfaces for any legacy "text-white" remnants */
+  .surface-text { color: #161616 !important; }
+  .muted-text   { color: #525252 !important; }
+  .caption-text { color: #8c8c8c !important; }
+
+  /* Focus ring in Carbon style — blue bottom border, no glow */
+  .carbon-focus:focus {
+    outline: none;
+    border-bottom: 2px solid #0f62fe !important;
+  }
+}
