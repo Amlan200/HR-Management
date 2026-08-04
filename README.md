@@ -86,13 +86,7 @@ Frontend runs at: **http://localhost:5173**
 
 ---
 
-## 🔐 Default Login Credentials
 
-| Role | Username | Password | Access Level |
-|------|----------|----------|--------------|
-| Admin | `admin` | `Admin@123` | Full access — all features |
-| HR Manager | `hr_manager` | `HRManager@123` | Add/edit employees, run reports |
-| Employee | *(link via DB)* | *(set via DB)* | View & update own profile only |
 
 ---
 
@@ -142,81 +136,7 @@ Frontend runs at: **http://localhost:5173**
 
 ---
 
-## 🌐 API Reference
 
-### Auth
-| Method | Endpoint | Auth | Description |
-|--------|----------|------|-------------|
-| POST | `/api/auth/login` | Public | Login → returns JWT |
-| GET | `/api/auth/me` | JWT | Get current user + linked employee |
-| PUT | `/api/auth/change-password` | JWT | Change password |
-
-### Employees
-| Method | Endpoint | Role | Description |
-|--------|----------|------|-------------|
-| GET | `/api/employees` | Admin, HR | List with search/filter/pagination |
-| POST | `/api/employees` | Admin, HR | Create employee (multipart/form-data) |
-| GET | `/api/employees/:id` | Admin, HR, Own | Get employee by ID |
-| PUT | `/api/employees/:id` | Admin, HR | Full update |
-| PATCH | `/api/employees/:id/self` | Own | Self-service update |
-| DELETE | `/api/employees/:id` | Admin | Soft delete (archive) |
-| GET | `/api/employees/archived` | Admin | List archived employees |
-| POST | `/api/employees/:id/restore` | Admin | Restore archived employee |
-| GET | `/api/employees/lookup-data` | JWT | Departments + salary grades |
-
-### Import / Export
-| Method | Endpoint | Role | Description |
-|--------|----------|------|-------------|
-| POST | `/api/import/csv` | Admin, HR | Bulk import CSV |
-| GET | `/api/import/template` | Admin, HR | Download CSV template |
-| GET | `/api/export/excel` | Admin, HR | Export Excel (.xlsx) |
-| GET | `/api/export/pdf` | Admin, HR | Export PDF |
-
-### Audit
-| Method | Endpoint | Role | Description |
-|--------|----------|------|-------------|
-| GET | `/api/audit` | Admin | All audit logs (paginated) |
-| GET | `/api/audit/employee/:id` | Admin, HR | Audit logs for one employee |
-
----
-
-## 🗃️ Database Schema
-
-```
-departments         → id, name, description
-salary_grades       → id, grade, min_salary, max_salary, description
-employees           → id, employee_id, full_name, email, phone, address,
-                      department_id, designation, date_of_joining,
-                      salary_grade_id, bank_account_number, pan_number,
-                      emergency_contact_*, profile_photo, status, deleted_at
-users               → id, username, email, password_hash, role, employee_id, is_active
-audit_logs          → id, table_name, record_id, action, old_values (JSON),
-                      new_values (JSON), changed_fields (JSON),
-                      performed_by_username, ip_address, created_at
-```
-
----
-
-## 🔒 Security Notes
-
-- Passwords hashed with **bcrypt** (12 rounds)
-- JWT tokens expire after **8 hours**
-- Rate limiting on `/api/auth/login` (10 req / 15 min)
-- File uploads validated by MIME type
-- All SQL queries use **parameterized statements** (no SQL injection)
-- CORS restricted to frontend origin only
-
----
-
-## 🧩 CSV Import Template
-
-Download from the app or use this format:
-```
-full_name,email,phone,department,designation,date_of_joining,salary_grade,bank_account_number,pan_number,emergency_contact_name,emergency_contact_phone,emergency_contact_relationship
-John Doe,john@company.com,9876543210,Engineering,Software Engineer,2024-01-15,G3,1234567890,ABCDE1234F,Jane Doe,9876543211,Spouse
-```
-
----
 
 ## 🛠️ Tech Stack
 
